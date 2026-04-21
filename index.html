@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erik Cortes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:#C9A84C;--gold-light:#E8C96A;--gold-dim:#7a6230;
+    --black:#0A0A0A;--dark:#111111;--dark2:#1a1a1a;--dark3:#222222;
+    --cream:#F5F0E8;--cream2:#EDE8DF;--text:#E8E3D8;--muted:#888880;
+    --red:#C94C4C;--green:#4CAF50;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4rem;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.15);}
+  .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.15em;color:var(--gold);text-decoration:none;}
+  .nav-logo span{color:var(--cream);}
+  .nav-links{display:flex;gap:2.5rem;list-style:none;}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;transition:color .2s;}
+  .nav-links a:hover{color:var(--gold);}
+  .nav-cta{background:var(--gold);color:var(--black)!important;padding:.5rem 1.4rem;border-radius:2px;font-weight:500!important;}
+  .nav-cta:hover{background:var(--gold-light);color:var(--black)!important;}
+  .nav-admin-link{color:var(--muted)!important;font-size:.7rem!important;}
+  #home{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 4rem;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 70% 50%,rgba(201,168,76,.06) 0%,transparent 70%),linear-gradient(135deg,#0A0A0A 0%,#141414 100%);}
+  .hero-lines{position:absolute;right:0;top:0;bottom:0;width:55%;overflow:hidden;}
+  .hero-lines::before{content:'EC';font-family:'Bebas Neue',sans-serif;font-size:38vw;color:rgba(201,168,76,.03);position:absolute;right:-5vw;top:50%;transform:translateY(-50%);line-height:1;letter-spacing:-.05em;}
+  .hero-content{position:relative;z-index:2;max-width:600px;}
+  .hero-eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+  .hero-eyebrow::before{content:'';display:block;width:40px;height:1px;background:var(--gold);}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,6vw,5.5rem);line-height:1.05;font-weight:900;color:var(--cream);margin-bottom:1.5rem;}
+  .hero-title em{font-style:italic;color:var(--gold);}
+  .hero-desc{font-size:1rem;line-height:1.8;color:var(--muted);max-width:480px;margin-bottom:2.5rem;}
+  .hero-btns{display:flex;gap:1rem;align-items:center;}
+  .btn-primary{background:var(--gold);color:var(--black);padding:.9rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;transition:all .2s;text-decoration:none;display:inline-block;}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+  .btn-outline{background:transparent;color:var(--cream);padding:.9rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(245,240,232,.2);cursor:pointer;border-radius:2px;transition:all .2s;text-decoration:none;display:inline-block;}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+  .hero-scroll{position:absolute;bottom:2.5rem;left:4rem;display:flex;align-items:center;gap:.75rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+  .scroll-bar{width:1px;height:48px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollAnim 1.8s ease-in-out infinite;}
+  @keyframes scrollAnim{0%,100%{opacity:1;}50%{opacity:.4;}}
+  section{padding:6rem 4rem;}
+  .section-tag{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem;}
+  .section-tag::before{content:'';display:block;width:28px;height:1px;background:var(--gold);}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:900;color:var(--cream);line-height:1.1;margin-bottom:1rem;}
+  #servicos{background:var(--dark);position:relative;}
+  .services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;gap:2rem;flex-wrap:wrap;}
+  .services-subtitle{max-width:320px;color:var(--muted);font-size:.95rem;line-height:1.7;}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5px;background:rgba(201,168,76,.1);border:1.5px solid rgba(201,168,76,.1);}
+  .service-card{background:var(--dark);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .25s;}
+  .service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+  .service-card:hover{background:var(--dark2);}
+  .service-card:hover::before{transform:scaleX(1);}
+  .service-icon{font-size:1.8rem;margin-bottom:1.2rem;display:block;}
+  .service-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--cream);margin-bottom:.5rem;}
+  .service-desc{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;}
+  .service-meta{display:flex;justify-content:space-between;align-items:center;}
+  .service-price{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.05em;color:var(--gold);}
+  .service-time{font-size:.75rem;color:var(--muted);letter-spacing:.08em;}
+  .page{display:none;}
+  .page.active{display:block;}
+  #app{background:var(--black);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8rem 2rem 4rem;}
+  .app-container{width:100%;max-width:520px;background:var(--dark);border:1px solid rgba(201,168,76,.15);border-radius:4px;overflow:hidden;}
+  .app-header{background:var(--dark2);padding:1.5rem 2rem;border-bottom:1px solid rgba(201,168,76,.1);}
+  .app-tabs{display:flex;border-bottom:1px solid rgba(201,168,76,.1);}
+  .app-tab{flex:1;padding:.9rem;text-align:center;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;background:transparent;border-left:none;border-right:none;border-top:none;font-family:'DM Sans',sans-serif;font-weight:500;}
+  .app-tab.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(201,168,76,.04);}
+  .app-body{padding:2rem;}
+  .form-group{margin-bottom:1.4rem;}
+  .form-label{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+  .form-input{width:100%;background:var(--dark3);border:1px solid rgba(201,168,76,.12);color:var(--cream);padding:.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:.9rem;border-radius:2px;outline:none;transition:border-color .2s;}
+  .form-input:focus{border-color:var(--gold);}
+  .form-input::placeholder{color:rgba(136,136,128,.5);}
+  .form-input.input-error{border-color:var(--red)!important;}
+  .form-input.input-ok{border-color:var(--green)!important;}
+  .input-hint{font-size:.72rem;margin-top:.3rem;display:none;}
+  .input-hint.error{color:var(--red);display:block;}
+  .input-hint.ok{color:var(--green);display:block;}
+  .strength-wrap{margin-top:.4rem;display:none;}
+  .strength-wrap.show{display:block;}
+  .strength-bar{height:3px;border-radius:2px;background:var(--dark3);overflow:hidden;margin-bottom:.25rem;}
+  .strength-fill{height:100%;border-radius:2px;transition:width .3s,background .3s;width:0%;}
+  .strength-lbl{font-size:.7rem;color:var(--muted);}
+  .form-btn{width:100%;background:var(--gold);color:var(--black);border:none;padding:.9rem;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s;margin-top:.5rem;}
+  .form-btn:hover{background:var(--gold-light);}
+  .form-btn:disabled{opacity:.5;cursor:not-allowed;}
+  .form-divider{display:flex;align-items:center;gap:1rem;margin:1.2rem 0;color:var(--muted);font-size:.78rem;}
+  .form-divider::before,.form-divider::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.1);}
+  .form-link{color:var(--gold);cursor:pointer;text-decoration:underline;font-size:.85rem;}
+  .form-msg{text-align:center;font-size:.85rem;color:var(--muted);margin-top:1rem;}
+  .cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+  .cal-month{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--cream);}
+  .cal-nav{background:none;border:1px solid rgba(201,168,76,.15);color:var(--gold);width:30px;height:30px;border-radius:2px;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+  .cal-nav:hover{background:rgba(201,168,76,.1);}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:1.2rem;}
+  .cal-day-name{text-align:center;font-size:.65rem;letter-spacing:.1em;color:var(--muted);padding:4px 0;text-transform:uppercase;}
+  .cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.8rem;border-radius:2px;cursor:pointer;color:var(--text);transition:all .15s;border:1px solid transparent;}
+  .cal-day:hover:not(.empty):not(.past){background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.2);}
+  .cal-day.selected{background:var(--gold);color:var(--black);font-weight:500;}
+  .cal-day.today{border-color:var(--gold);color:var(--gold);}
+  .cal-day.past{color:rgba(136,136,128,.35);cursor:default;}
+  .cal-day.empty{cursor:default;}
+  .time-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:1.2rem;}
+  .time-slot{background:var(--dark3);border:1px solid rgba(201,168,76,.1);color:var(--text);padding:.5rem;font-size:.75rem;text-align:center;border-radius:2px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;position:relative;}
+  .time-slot:hover:not(.taken){border-color:var(--gold);color:var(--gold);}
+  .time-slot.selected{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:500;}
+  .time-slot.taken{opacity:.4;cursor:not-allowed;background:rgba(201,76,76,.08);border-color:rgba(201,76,76,.2);color:var(--muted);text-decoration:line-through;}
+  .time-slot.taken::after{content:'x';position:absolute;top:1px;right:2px;font-size:.5rem;color:var(--red);opacity:.7;}
+  .confirm-box{background:var(--dark2);border:1px solid rgba(201,168,76,.15);border-radius:2px;padding:1.5rem;margin-bottom:1.5rem;}
+  .confirm-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(201,168,76,.06);font-size:.85rem;}
+  .confirm-row:last-child{border-bottom:none;}
+  .confirm-label{color:var(--muted);}
+  .confirm-value{color:var(--cream);font-weight:500;}
+  .confirm-value.gold{color:var(--gold);}
+  .success-screen{text-align:center;padding:1rem 0;}
+  .success-icon{width:64px;height:64px;border-radius:50%;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.6rem;}
+  .success-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--cream);margin-bottom:.5rem;}
+  .success-sub{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;}
+  #barbeiros{background:var(--dark2);}
+  .barbers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2.5rem;}
+  .barber-card{background:var(--dark);border:1px solid rgba(201,168,76,.1);border-radius:2px;overflow:hidden;transition:border-color .2s,transform .2s;}
+  .barber-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-2px);}
+  .barber-photo{width:100%;aspect-ratio:4/5;background:var(--dark3);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden;}
+  .barber-photo::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(to top,var(--dark),transparent);}
+  .barber-info{padding:1.2rem;}
+  .barber-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);font-weight:700;margin-bottom:.2rem;}
+  .barber-role{font-size:.75rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;}
+  footer{background:var(--dark2);border-top:1px solid rgba(201,168,76,.1);padding:3rem 4rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;}
+  .footer-brand-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.1em;color:var(--gold);display:block;margin-bottom:.75rem;}
+  .footer-brand-text{font-size:.85rem;color:var(--muted);line-height:1.7;max-width:280px;}
+  .footer-col-title{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+  .footer-links{list-style:none;}
+  .footer-links li{margin-bottom:.6rem;}
+  .footer-links a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s;}
+  .footer-links a:hover{color:var(--cream);}
+  .footer-copy{grid-column:1/-1;border-top:1px solid rgba(201,168,76,.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:rgba(136,136,128,.5);}
+  .toast{position:fixed;bottom:2rem;right:2rem;background:var(--dark2);border:1px solid var(--gold);border-radius:4px;padding:1rem 1.5rem;font-size:.85rem;color:var(--cream);z-index:9998;transform:translateY(100px);opacity:0;transition:all .3s;max-width:320px;}
+  .toast.show{transform:translateY(0);opacity:1;}
+  .toast-title{color:var(--gold);font-weight:500;margin-bottom:.2rem;font-size:.8rem;letter-spacing:.08em;}
+  .step-indicator{display:flex;gap:0;margin-bottom:2rem;}
+  .step{flex:1;position:relative;}
+  .step-bar{height:2px;background:rgba(201,168,76,.12);position:relative;}
+  .step-bar::before{content:'';position:absolute;left:0;top:0;bottom:0;background:var(--gold);width:0%;transition:width .3s;}
+  .step.done .step-bar::before,.step.active .step-bar::before{width:100%;}
+  .step-dot{width:22px;height:22px;border-radius:50%;background:var(--dark3);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--muted);margin:.5rem auto .25rem;transition:all .2s;}
+  .step.active .step-dot,.step.done .step-dot{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:500;}
+  .step-label{text-align:center;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .step.active .step-label{color:var(--gold);}
+  .menu-toggle{display:none;background:none;border:none;color:var(--cream);font-size:1.4rem;cursor:pointer;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  .hero-eyebrow{animation:fadeUp .6s .1s both;}
+  .hero-title{animation:fadeUp .6s .2s both;}
+  .hero-desc{animation:fadeUp .6s .3s both;}
+  .hero-btns{animation:fadeUp .6s .4s both;}
+  .spinner{width:18px;height:18px;border:2px solid rgba(10,10,10,.3);border-top-color:var(--black);border-radius:50%;animation:spin .6s linear infinite;display:inline-block;vertical-align:middle;margin-right:6px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .register-form,.login-form{display:none;}
+  .register-form.show,.login-form.show{display:block;}
+  .step-page{display:none;}
+  .step-page.active{display:block;}
+  .barbeiro-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.2rem;}
+  .barbeiro-option{background:var(--dark3);border:1px solid rgba(201,168,76,.1);border-radius:2px;padding:.75rem .5rem;text-align:center;cursor:pointer;transition:all .15s;}
+  .barbeiro-option:hover{border-color:rgba(201,168,76,.3);}
+  .barbeiro-option.selected{border-color:var(--gold);background:rgba(201,168,76,.08);}
+  .barbeiro-option .b-emoji{font-size:1.4rem;display:block;margin-bottom:.3rem;}
+  .barbeiro-option .b-name{font-size:.72rem;color:var(--cream);}
+  .barbeiro-option.selected .b-name{color:var(--gold);}
+  .service-select-list{display:flex;flex-direction:column;gap:6px;margin-bottom:1.2rem;}
+  .service-option{background:var(--dark3);border:1px solid rgba(201,168,76,.1);border-radius:2px;padding:.8rem 1rem;cursor:pointer;transition:all .15s;display:flex;justify-content:space-between;align-items:center;}
+  .service-option:hover{border-color:rgba(201,168,76,.3);}
+  .service-option.selected{border-color:var(--gold);background:rgba(201,168,76,.06);}
+  .service-option .s-name{font-size:.85rem;color:var(--cream);}
+  .service-option.selected .s-name{color:var(--gold);}
+  .service-option .s-price{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);letter-spacing:.05em;}
+  .service-option .s-time{font-size:.7rem;color:var(--muted);}
+  .service-option-right{text-align:right;}
+  #admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:10000;overflow-y:auto;}
+  #admin-overlay.open{display:block;}
+  .admin-panel{max-width:900px;margin:0 auto;padding:2rem;min-height:100vh;}
+  .admin-topbar{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;border-bottom:1px solid rgba(201,168,76,.15);margin-bottom:2rem;}
+  .admin-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.1em;color:var(--gold);}
+  .admin-subtitle{font-size:.75rem;color:var(--muted);letter-spacing:.1em;}
+  .admin-close{background:transparent;border:1px solid rgba(201,168,76,.2);color:var(--muted);padding:.5rem 1rem;font-family:'DM Sans',sans-serif;font-size:.78rem;cursor:pointer;border-radius:2px;transition:all .2s;}
+  .admin-close:hover{border-color:var(--red);color:var(--red);}
+  .admin-login-box{max-width:360px;margin:4rem auto;background:var(--dark);border:1px solid rgba(201,168,76,.15);border-radius:4px;padding:2.5rem;}
+  .admin-login-icon{font-size:2.5rem;text-align:center;margin-bottom:1.5rem;display:block;}
+  .admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;}
+  .stat-card{background:var(--dark);border:1px solid rgba(201,168,76,.12);border-radius:2px;padding:1.2rem;}
+  .stat-number{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);letter-spacing:.05em;line-height:1;margin-bottom:.3rem;}
+  .stat-label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+  .admin-filters{display:flex;gap:.75rem;margin-bottom:1.5rem;flex-wrap:wrap;align-items:center;}
+  .filter-btn{background:transparent;border:1px solid rgba(201,168,76,.15);color:var(--muted);padding:.4rem 1rem;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s;}
+  .filter-btn.active{background:rgba(201,168,76,.12);border-color:var(--gold);color:var(--gold);}
+  .filter-btn:hover:not(.active){border-color:rgba(201,168,76,.3);color:var(--cream);}
+  .filter-search{background:var(--dark);border:1px solid rgba(201,168,76,.12);color:var(--cream);padding:.4rem .9rem;font-family:'DM Sans',sans-serif;font-size:.82rem;border-radius:2px;outline:none;width:200px;margin-left:auto;}
+  .filter-search:focus{border-color:var(--gold);}
+  .filter-search::placeholder{color:rgba(136,136,128,.4);}
+  .admin-table-wrap{background:var(--dark);border:1px solid rgba(201,168,76,.1);border-radius:2px;overflow:hidden;}
+  .admin-table{width:100%;border-collapse:collapse;}
+  .admin-table th{background:var(--dark2);padding:.8rem 1rem;text-align:left;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(201,168,76,.1);font-weight:500;}
+  .admin-table td{padding:.9rem 1rem;font-size:.83rem;color:var(--text);border-bottom:1px solid rgba(201,168,76,.05);vertical-align:middle;}
+  .admin-table tr:last-child td{border-bottom:none;}
+  .admin-table tr:hover td{background:rgba(201,168,76,.03);}
+  .status-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .6rem;border-radius:2px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;}
+  .status-badge.confirmed{background:rgba(76,175,80,.12);color:#4CAF50;border:1px solid rgba(76,175,80,.2);}
+  .status-badge.cancelled{background:rgba(201,76,76,.12);color:var(--red);border:1px solid rgba(201,76,76,.2);}
+  .action-btn{background:transparent;border:1px solid rgba(201,76,76,.2);color:var(--red);padding:.25rem .6rem;font-size:.7rem;cursor:pointer;border-radius:2px;transition:all .2s;font-family:'DM Sans',sans-serif;}
+  .action-btn:hover{background:rgba(201,76,76,.1);}
+  .empty-state{text-align:center;padding:3rem;color:var(--muted);}
+  .empty-state-icon{font-size:2.5rem;margin-bottom:1rem;display:block;opacity:.4;}
+  .admin-section-title{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;}
+  .admin-section-title::before{content:'';display:block;width:20px;height:1px;background:var(--gold);}
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem;}
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    section{padding:4rem 1.5rem;}
+    #home{padding:0 1.5rem;}
+    footer{grid-template-columns:1fr;padding:2.5rem 1.5rem;}
+    .footer-copy{flex-direction:column;gap:.5rem;text-align:center;}
+    .time-slots{grid-template-columns:repeat(3,1fr);}
+    .admin-stats{grid-template-columns:repeat(2,1fr);}
+    .admin-table td:nth-child(3),.admin-table th:nth-child(3){display:none;}
+    .filter-search{width:100%;margin-left:0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ADMIN OVERLAY -->
+<div id="admin-overlay">
+  <div class="admin-panel">
+    <div id="admin-login-screen">
+      <div style="padding:1.5rem 0;border-bottom:1px solid rgba(201,168,76,.15);margin-bottom:2rem;display:flex;justify-content:space-between;align-items:center;">
+        <div><div class="admin-title">PAINEL ADMIN</div><div class="admin-subtitle">Erik Cortes Barbearia</div></div>
+        <button class="admin-close" onclick="closeAdmin()">x Fechar</button>
+      </div>
+      <div class="admin-login-box">
+        <span class="admin-login-icon">X</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--cream);text-align:center;margin-bottom:.3rem;">Area Restrita</h3>
+        <p style="font-size:.82rem;color:var(--muted);text-align:center;margin-bottom:1.5rem;">Acesso exclusivo para barbeiros</p>
+        <div class="form-group"><label class="form-label">Usuario</label><input type="text" class="form-input" id="admin-user" placeholder="admin" onkeydown="if(event.key==='Enter')adminLogin()"></div>
+        <div class="form-group"><label class="form-label">Senha</label><input type="password" class="form-input" id="admin-pass" placeholder="..." onkeydown="if(event.key==='Enter')adminLogin()"></div>
+        <button class="form-btn" onclick="adminLogin()">Entrar no Painel</button>
+      </div>
+    </div>
+    <div id="admin-dashboard" style="display:none;">
+      <div class="admin-topbar">
+        <div><div class="admin-title">PAINEL DE AGENDAMENTOS</div><div class="admin-subtitle" id="admin-welcome">Ola, Admin</div></div>
+        <div style="display:flex;gap:.75rem;">
+          <button class="admin-close" style="border-color:rgba(201,168,76,.2);color:var(--muted);" onclick="adminLogout()">Sair</button>
+          <button class="admin-close" onclick="closeAdmin()">x Fechar</button>
+        </div>
+      </div>
+      <div class="admin-stats">
+        <div class="stat-card"><div class="stat-number" id="stat-total">0</div><div class="stat-label">Total</div></div>
+        <div class="stat-card"><div class="stat-number" id="stat-today">0</div><div class="stat-label">Hoje</div></div>
+        <div class="stat-card"><div class="stat-number" id="stat-receita">R$0</div><div class="stat-label">Receita Prevista</div></div>
+        <div class="stat-card"><div class="stat-number" id="stat-confirmed">0</div><div class="stat-label">Confirmados</div></div>
+      </div>
+      <div class="admin-section-title">Agendamentos</div>
+      <div class="admin-filters">
+        <button class="filter-btn active" onclick="filterAdmin('todos',this)">Todos</button>
+        <button class="filter-btn" onclick="filterAdmin('hoje',this)">Hoje</button>
+        <button class="filter-btn" onclick="filterAdmin('semana',this)">Esta Semana</button>
+        <button class="filter-btn" onclick="filterAdmin('confirmados',this)">Confirmados</button>
+        <input class="filter-search" placeholder="Buscar cliente..." oninput="searchAdmin(this.value)" id="admin-search">
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>#</th><th>Cliente</th><th>Servico</th><th>Barbeiro</th><th>Data &amp; Horario</th><th>Valor</th><th>Status</th><th>Acao</th></tr></thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+        <div id="admin-empty" class="empty-state" style="display:none;"><span class="empty-state-icon">X</span><p>Nenhum agendamento encontrado.</p></div>
+      </div>
+      <div style="margin-top:1.5rem;text-align:right;">
+        <button onclick="clearAllBookings()" style="background:transparent;border:1px solid rgba(201,76,76,.2);color:rgba(201,76,76,.5);padding:.4rem 1rem;font-family:'DM Sans',sans-serif;font-size:.72rem;cursor:pointer;border-radius:2px;" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='rgba(201,76,76,.5)'">
+          Limpar todos os agendamentos
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">ERIK <span>DO CORTE</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Inicio</a></li>
+    <li><a href="#servicos">Servicos</a></li>
+    <li><a href="#barbeiros">Barbeiros</a></li>
+    <li><a href="#app" class="nav-cta">Agendar</a></li>
+    <li><a href="#" class="nav-admin-link" onclick="openAdmin();return false;">Admin</a></li>
+  </ul>
+  <button class="menu-toggle" onclick="toggleMenu()">Menu</button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div><div class="hero-lines"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Barbearia da Quebrada &middot; Desde 2024</p>
+    <h1 class="hero-title">A Arte do<br><em>Corte Perfeito</em></h1>
+    <p class="hero-desc">Onde tradicao encontra estilo. Cada detalhe pensado para realcar o melhor em voce.</p>
+    <div class="hero-btns">
+      <a href="#app" class="btn-primary">Agendar Agora</a>
+      <a href="#servicos" class="btn-outline">Ver Servicos</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-bar"></div>Rolar</div>
+</section>
+
+<!-- SERVICOS -->
+<section id="servicos">
+  <div class="services-header">
+    <div><p class="section-tag">O que oferecemos</p><h2 class="section-title">Nossos<br>Servicos</h2></div>
+    <p class="services-subtitle">Cada servico executado com precisao e produtos premium.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-icon">💈</span><h3 class="service-name">Corte</h3><p class="service-desc">Tesoura ou maquina, do degrade ao undercut.</p><div class="service-meta"><span class="service-price">R$40</span><span class="service-time">40 min</span></div></div>
+    <div class="service-card"><span class="service-icon">🧔🏻‍♂️</span><h3 class="service-name">Barba</h3><p class="service-desc">Acabamento na navalha para visual limpo.</p><div class="service-meta"><span class="service-price">R$20</span><span class="service-time">20 min</span></div></div>
+    <div class="service-card"><span class="service-icon">✂️</span><h3 class="service-name">Corte e Cavanhaque</h3><p class="service-desc">Corte com acabamento no cavanhaque.</p><div class="service-meta"><span class="service-price">R$55</span><span class="service-time">50 min</span></div></div>
+    <div class="service-card"><span class="service-icon">🧔</span><h3 class="service-name">Corte e Penteado</h3><p class="service-desc">Corte com penteado para sair no estilo.</p><div class="service-meta"><span class="service-price">R$70</span><span class="service-time">1h 30min</span></div></div>
+    <div class="service-card"><span class="service-icon">🪒</span><h3 class="service-name">Corte e Barba</h3><p class="service-desc">Corte e alinhamento de barba.</p><div class="service-meta"><span class="service-price">R$60</span><span class="service-time">50 min</span></div></div>
+    <div class="service-card"><span class="service-icon">🎨</span><h3 class="service-name">Corte e Pigmentacao</h3><p class="service-desc">Corte com pigmentacao para visual definido.</p><div class="service-meta"><span class="service-price">R$70</span><span class="service-time">60min+</span></div></div>
+  </div>
+</section>
+
+<!-- BARBEIROS -->
+<section id="barbeiros">
+  <p class="section-tag">A equipe</p>
+  <h2 class="section-title">Nossos Barbeiros</h2>
+  <div class="barbers-grid">
+    <div class="barber-card"><div class="barber-photo">E</div><div class="barber-info"><h3 class="barber-name">Erik do Corte</h3><p class="barber-role">Barbeiro Chefe &middot; Fundador</p></div></div>
+    <div class="barber-card"><div class="barber-photo">J</div><div class="barber-info"><h3 class="barber-name">Jhow Ribeiro</h3><p class="barber-role">Barbeiro Senior</p></div></div>
+    <div class="barber-card"><div class="barber-photo">V</div><div class="barber-info"><h3 class="barber-name">Vaga Aberta</h3><p class="barber-role">Em breve</p></div></div>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app">
+  <div class="app-container">
+    <div class="app-header">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.15em;color:var(--gold);">ERIK DO CORTE</div>
+      <div style="font-size:.7rem;color:var(--muted);letter-spacing:.1em;">BARBEARIA</div>
+    </div>
+    <div class="app-tabs">
+      <button class="app-tab active" onclick="showTab('login')">Login</button>
+      <button class="app-tab" onclick="showTab('agendamento')">Agendamento</button>
+    </div>
+
+    <!-- LOGIN TAB -->
+    <div id="tab-login" class="page active">
+      <div class="app-body">
+
+        <div id="login-form" class="login-form show">
+          <div style="margin-bottom:1.5rem;">
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--cream);font-weight:700;margin-bottom:.3rem;">Bem-vindo de volta</h3>
+            <p style="font-size:.82rem;color:var(--muted);">Entre na sua conta para agendar</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input type="email" class="form-input" id="login-email" placeholder="seu@email.com" oninput="liveCheckLoginEmail(this)">
+            <span class="input-hint" id="login-email-hint"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha</label>
+            <input type="password" class="form-input" id="login-pass" placeholder="........" onkeydown="if(event.key==='Enter')doLogin()">
+            <span class="input-hint" id="login-pass-hint"></span>
+          </div>
+          <button class="form-btn" onclick="doLogin()" id="btn-login">Entrar</button>
+          <div class="form-divider">ou</div>
+          <div class="form-msg">Nao tem conta? <span class="form-link" onclick="showRegister()">Cadastre-se gratuitamente</span></div>
+        </div>
+
+        <div id="register-form" class="register-form">
+          <div style="margin-bottom:1.5rem;">
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--cream);font-weight:700;margin-bottom:.3rem;">Criar conta</h3>
+            <p style="font-size:.82rem;color:var(--muted);">Cadastro rapido para agendar seu horario</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nome completo</label>
+            <input type="text" class="form-input" id="reg-nome" placeholder="Seu nome completo" oninput="vField('reg-nome','reg-nome-hint',v=>v.trim().length>=3,'Minimo 3 caracteres','Nome valido')">
+            <span class="input-hint" id="reg-nome-hint"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telefone</label>
+            <input type="tel" class="form-input" id="reg-tel" placeholder="(11) 99999-9999" oninput="maskPhone(this)">
+            <span class="input-hint" id="reg-tel-hint"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input type="email" class="form-input" id="reg-email" placeholder="seu@email.com" oninput="validateRegEmail(this)">
+            <span class="input-hint" id="reg-email-hint"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha</label>
+            <input type="password" class="form-input" id="reg-pass" placeholder="Minimo 6 caracteres" oninput="checkStrength(this)">
+            <div class="strength-wrap" id="strength-wrap">
+              <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+              <span class="strength-lbl" id="strength-lbl"></span>
+            </div>
+            <span class="input-hint" id="reg-pass-hint"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirmar senha</label>
+            <input type="password" class="form-input" id="reg-pass2" placeholder="Repita a senha" oninput="checkPass2(this)" onkeydown="if(event.key==='Enter')doRegister()">
+            <span class="input-hint" id="reg-pass2-hint"></span>
+          </div>
+          <button class="form-btn" onclick="doRegister()" id="btn-register">Criar conta</button>
+          <div class="form-msg" style="margin-top:.75rem;">Ja tem conta? <span class="form-link" onclick="showLogin()">Fazer login</span></div>
+        </div>
+
+        <div id="logged-in" style="display:none;">
+          <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--dark2);border:1px solid rgba(201,168,76,.12);border-radius:2px;margin-bottom:1.5rem;">
+            <div style="width:42px;height:42px;border-radius:50%;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold);" id="user-initial">E</div>
+            <div>
+              <div style="font-size:.9rem;color:var(--cream);font-weight:500;" id="user-name-display">Cliente</div>
+              <div style="font-size:.75rem;color:var(--green);">Conta verificada</div>
+            </div>
+          </div>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:1.2rem;line-height:1.6;">Va para a aba <strong style="color:var(--gold);">Agendamento</strong> para marcar seu horario.</p>
+          <button class="form-btn" onclick="goToSchedule()">Ir para Agendamento</button>
+          <div style="margin-top:1rem;text-align:center;"><span class="form-link" onclick="doLogout()" style="font-size:.8rem;color:var(--muted);">Sair da conta</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AGENDAMENTO TAB -->
+    <div id="tab-agendamento" class="page">
+      <div class="app-body">
+        <div id="gate-login" style="text-align:center;padding:1.5rem 0;">
+          <div style="font-size:2rem;margin-bottom:1rem;">L</div>
+          <h3 style="font-family:'Playfair Display',serif;color:var(--cream);margin-bottom:.5rem;">Faca login primeiro</h3>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:.5rem;">Para agendar voce precisa ter uma conta.</p>
+          <p style="font-size:.8rem;color:rgba(201,168,76,.7);margin-bottom:1.2rem;">Nao tem conta? Crie uma gratuitamente.</p>
+          <button class="form-btn" onclick="showTab('login')" style="margin-bottom:.5rem;">Fazer Login</button>
+          <div style="margin-top:.75rem;"><span class="form-link" onclick="showTab('login');showRegister();">Criar conta</span></div>
+        </div>
+
+        <div id="schedule-steps" style="display:none;">
+          <div class="step-indicator">
+            <div class="step active" id="step-ind-1"><div class="step-bar"></div><div class="step-dot">1</div><div class="step-label">Servico</div></div>
+            <div class="step" id="step-ind-2"><div class="step-bar"></div><div class="step-dot">2</div><div class="step-label">Barbeiro</div></div>
+            <div class="step" id="step-ind-3"><div class="step-bar"></div><div class="step-dot">3</div><div class="step-label">Horario</div></div>
+            <div class="step" id="step-ind-4"><div class="step-bar"></div><div class="step-dot">4</div><div class="step-label">Confirmar</div></div>
+          </div>
+          <div id="step1" class="step-page active">
+            <h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);margin-bottom:.4rem;">Escolha o servico</h4>
+            <div class="service-select-list">
+              <div class="service-option" onclick="selectService(this,'Corte','R$40','40 min')"><span class="s-name">Corte</span><div class="service-option-right"><div class="s-price">R$40</div><div class="s-time">40 min</div></div></div>
+              <div class="service-option" onclick="selectService(this,'Barba','R$20','20 min')"><span class="s-name">Barba</span><div class="service-option-right"><div class="s-price">R$20</div><div class="s-time">20 min</div></div></div>
+              <div class="service-option" onclick="selectService(this,'Corte e Cavanhaque','R$55','50 min')"><span class="s-name">Corte e Cavanhaque</span><div class="service-option-right"><div class="s-price">R$55</div><div class="s-time">50 min</div></div></div>
+              <div class="service-option" onclick="selectService(this,'Corte e Penteado','R$70','1h 20min')"><span class="s-name">Corte e Penteado</span><div class="service-option-right"><div class="s-price">R$70</div><div class="s-time">1h 20min</div></div></div>
+              <div class="service-option" onclick="selectService(this,'Corte e Barba','R$60','50 min')"><span class="s-name">Corte e Barba</span><div class="service-option-right"><div class="s-price">R$60</div><div class="s-time">50 min</div></div></div>
+              <div class="service-option" onclick="selectService(this,'Corte e Pigmentacao','R$70','60min+')"><span class="s-name">Corte e Pigmentacao</span><div class="service-option-right"><div class="s-price">R$70</div><div class="s-time">60min+</div></div></div>
+            </div>
+            <button class="form-btn" onclick="goStep(2)" id="btn-step1" disabled>Proximo</button>
+          </div>
+          <div id="step2" class="step-page">
+            <h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);margin-bottom:.4rem;">Escolha o barbeiro</h4>
+            <div class="barbeiro-select-grid">
+              <div class="barbeiro-option" onclick="selectBarbeiro(this,'Erik Cortes')"><span class="b-emoji">E</span><span class="b-name">Erik Cortes</span></div>
+              <div class="barbeiro-option" onclick="selectBarbeiro(this,'Jhow Ribeiro')"><span class="b-emoji">J</span><span class="b-name">Jhow Ribeiro</span></div>
+              <div class="barbeiro-option" onclick="selectBarbeiro(this,'Lucas Silva')"><span class="b-emoji">L</span><span class="b-name">Lucas Silva</span></div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="form-btn" style="background:transparent;border:1px solid rgba(201,168,76,.2);color:var(--muted);" onclick="goStep(1)">Voltar</button>
+              <button class="form-btn" onclick="goStep(3)" id="btn-step2" disabled>Proximo</button>
+            </div>
+          </div>
+          <div id="step3" class="step-page">
+            <h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);margin-bottom:.4rem;">Data e horario</h4>
+            <div class="cal-header">
+              <button class="cal-nav" onclick="prevMonth()">prev</button>
+              <span class="cal-month" id="cal-month-label"></span>
+              <button class="cal-nav" onclick="nextMonth()">next</button>
+            </div>
+            <div class="cal-grid" id="cal-grid">
+              <div class="cal-day-name">DOM</div><div class="cal-day-name">SEG</div><div class="cal-day-name">TER</div><div class="cal-day-name">QUA</div><div class="cal-day-name">QUI</div><div class="cal-day-name">SEX</div><div class="cal-day-name">SAB</div>
+            </div>
+            <p style="font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem;">Horarios disponiveis</p>
+            <div class="time-slots" id="time-slots"></div>
+            <div style="display:flex;gap:8px;">
+              <button class="form-btn" style="background:transparent;border:1px solid rgba(201,168,76,.2);color:var(--muted);" onclick="goStep(2)">Voltar</button>
+              <button class="form-btn" onclick="goStep(4)" id="btn-step3" disabled>Proximo</button>
+            </div>
+          </div>
+          <div id="step4" class="step-page">
+            <h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);margin-bottom:.4rem;">Confirmar agendamento</h4>
+            <div class="confirm-box">
+              <div class="confirm-row"><span class="confirm-label">Servico</span><span class="confirm-value gold" id="conf-servico">-</span></div>
+              <div class="confirm-row"><span class="confirm-label">Barbeiro</span><span class="confirm-value" id="conf-barbeiro">-</span></div>
+              <div class="confirm-row"><span class="confirm-label">Data</span><span class="confirm-value" id="conf-data">-</span></div>
+              <div class="confirm-row"><span class="confirm-label">Horario</span><span class="confirm-value" id="conf-horario">-</span></div>
+              <div class="confirm-row"><span class="confirm-label">Valor</span><span class="confirm-value gold" id="conf-valor">-</span></div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="form-btn" style="background:transparent;border:1px solid rgba(201,168,76,.2);color:var(--muted);" onclick="goStep(3)">Voltar</button>
+              <button class="form-btn" onclick="confirmBooking()" id="btn-confirm">Confirmar Agendamento</button>
+            </div>
+          </div>
+          <div id="step5" class="step-page">
+            <div class="success-screen">
+              <div class="success-icon">OK</div>
+              <h3 class="success-title">Agendado!</h3>
+              <p class="success-sub">Seu horario foi confirmado.</p>
+              <div class="confirm-box" style="text-align:left;">
+                <div class="confirm-row"><span class="confirm-label">Servico</span><span class="confirm-value gold" id="suc-servico">-</span></div>
+                <div class="confirm-row"><span class="confirm-label">Barbeiro</span><span class="confirm-value" id="suc-barbeiro">-</span></div>
+                <div class="confirm-row"><span class="confirm-label">Data &amp; Hora</span><span class="confirm-value" id="suc-data">-</span></div>
+                <div class="confirm-row"><span class="confirm-label">Valor</span><span class="confirm-value gold" id="suc-valor">-</span></div>
+              </div>
+              <button class="form-btn" onclick="newBooking()">Novo Agendamento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <span class="footer-brand-logo">ERIK CORTES</span>
+    <p class="footer-brand-text">Barbearia premium da Quebrada. Arte, precisao e respeito pelo seu estilo desde 2024.</p>
+  </div>
+  <div>
+    <p class="footer-col-title">Navegacao</p>
+    <ul class="footer-links">
+      <li><a href="#home">Inicio</a></li><li><a href="#servicos">Servicos</a></li><li><a href="#barbeiros">Barbeiros</a></li><li><a href="#app">Agendar</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Contato</p>
+    <ul class="footer-links">
+      <li><a href="#">(11) 99999-9999</a></li><li><a href="#">contato@erikcortes.com.br</a></li><li><a href="#">Rua Minduri, 42</a></li><li><a href="#">Seg-Sab: 9h as 20h</a></li>
+    </ul>
+  </div>
+  <div class="footer-copy">
+    <span>2026 Erik Cortes Barbearia. Todos os direitos reservados.</span>
+    <span>Feito com precisao</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <div class="toast-title" id="toast-title">Notificacao</div>
+  <div id="toast-msg"></div>
+</div>
+
+<script>
+const ADMIN_USER='admin',ADMIN_PASS='1234';
+const BOOKINGS_KEY='erikcortes_bookings';
+const ACCOUNTS_KEY='erikcortes_accounts';
+const ALL_TIMES=['09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00','19:30','20:00'];
+const MONTHS=['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_RE=/^\(\d{2}\)\s\d{4,5}-\d{4}$/;
+
+let state={user:null,servico:null,servicoPreco:null,barbeiro:null,data:null,dataRaw:null,horario:null,calYear:new Date().getFullYear(),calMonth:new Date().getMonth()};
+let adminLoggedIn=false,adminFilter='todos',adminSearch='';
+
+// ── ACCOUNTS ──
+function getAccounts(){try{return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'[]');}catch(e){return[];}}
+function saveAccounts(a){localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(a));}
+function findAccount(email){return getAccounts().find(a=>a.email.toLowerCase()===email.toLowerCase());}
+
+// ── BOOKINGS ──
+function getBookings(){try{return JSON.parse(localStorage.getItem(BOOKINGS_KEY)||'[]');}catch(e){return[];}}
+function saveBookings(b){localStorage.setItem(BOOKINGS_KEY,JSON.stringify(b));}
+function isSlotTaken(barb,dr,h){return getBookings().some(b=>b.barbeiro===barb&&b.dataRaw===dr&&b.horario===h&&b.status==='confirmed');}
+
+// ── TOAST ──
+let _tt=null;
+function toast(title,msg,d=3500){
+  document.getElementById('toast-title').textContent=title;
+  document.getElementById('toast-msg').textContent=msg;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),d);
+}
+
+// ── VALIDATION HELPERS ──
+function setF(inpId,hintId,ok,msg){
+  const i=document.getElementById(inpId),h=document.getElementById(hintId);
+  i.classList.toggle('input-ok',ok);i.classList.toggle('input-error',!ok);
+  h.textContent=msg;h.className='input-hint '+(ok?'ok':'error');
+}
+function clearF(inpId,hintId){
+  const i=document.getElementById(inpId),h=document.getElementById(hintId);
+  i.classList.remove('input-ok','input-error');
+  h.className='input-hint';h.textContent='';
+}
+function vField(iid,hid,fn,err,ok){
+  const v=document.getElementById(iid).value;
+  if(!v){clearF(iid,hid);return;}
+  setF(iid,hid,fn(v),fn(v)?ok:err);
+}
+
+function liveCheckLoginEmail(inp){
+  const v=inp.value.trim();
+  if(!v){clearF('login-email','login-email-hint');return;}
+  if(!EMAIL_RE.test(v)){setF('login-email','login-email-hint',false,'Formato de e-mail invalido');return;}
+  // live hint: check if registered
+  const exists=!!findAccount(v);
+  if(exists) setF('login-email','login-email-hint',true,'E-mail encontrado');
+  else setF('login-email','login-email-hint',false,'E-mail nao cadastrado — crie uma conta');
+}
+
+function validateRegEmail(inp){
+  const v=inp.value.trim();
+  if(!v){clearF('reg-email','reg-email-hint');return;}
+  if(!EMAIL_RE.test(v)){setF('reg-email','reg-email-hint',false,'Formato invalido');return;}
+  if(findAccount(v)){setF('reg-email','reg-email-hint',false,'Este e-mail ja esta cadastrado');return;}
+  setF('reg-email','reg-email-hint',true,'E-mail disponivel');
+}
+
+function maskPhone(inp){
+  let v=inp.value.replace(/\D/g,'').slice(0,11);
+  if(v.length>6) v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);
+  else if(v.length>2) v='('+v.slice(0,2)+') '+v.slice(2);
+  else if(v.length>0) v='('+v;
+  inp.value=v;
+  const ok=PHONE_RE.test(v);
+  if(!v){clearF('reg-tel','reg-tel-hint');return;}
+  setF('reg-tel','reg-tel-hint',ok,ok?'Telefone valido':'Formato: (11) 99999-9999');
+}
+
+function checkStrength(inp){
+  const v=inp.value;
+  const wrap=document.getElementById('strength-wrap');
+  const fill=document.getElementById('strength-fill');
+  const lbl=document.getElementById('strength-lbl');
+  if(!v){wrap.classList.remove('show');clearF('reg-pass','reg-pass-hint');return;}
+  wrap.classList.add('show');
+  let score=0;
+  if(v.length>=6)score++;if(v.length>=10)score++;
+  if(/[A-Z]/.test(v))score++;if(/[0-9]/.test(v))score++;if(/[^A-Za-z0-9]/.test(v))score++;
+  const lvls=[{w:'20%',bg:'#C94C4C',t:'Muito fraca'},{w:'40%',bg:'#E07A32',t:'Fraca'},{w:'60%',bg:'#C9A84C',t:'Razoavel'},{w:'80%',bg:'#8DC963',t:'Boa'},{w:'100%',bg:'#4CAF50',t:'Forte'}];
+  const l=lvls[Math.min(score-1,4)]||lvls[0];
+  fill.style.width=l.w;fill.style.background=l.bg;lbl.textContent=l.t;
+  if(v.length<6) setF('reg-pass','reg-pass-hint',false,'Minimo 6 caracteres');
+  else clearF('reg-pass','reg-pass-hint');
+  checkPass2(document.getElementById('reg-pass2'));
+}
+
+function checkPass2(inp){
+  const v=inp.value,p1=document.getElementById('reg-pass').value;
+  if(!v){clearF('reg-pass2','reg-pass2-hint');return;}
+  setF('reg-pass2','reg-pass2-hint',v===p1,v===p1?'Senhas coincidem':'As senhas nao coincidem');
+}
+
+// ── TABS ──
+function showTab(tab){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.app-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  document.querySelectorAll('.app-tab')[tab==='login'?0:1].classList.add('active');
+  if(tab==='agendamento')checkLoginGate();
+}
+function checkLoginGate(){
+  const gate=document.getElementById('gate-login'),steps=document.getElementById('schedule-steps');
+  if(state.user){gate.style.display='none';steps.style.display='block';}
+  else{gate.style.display='block';steps.style.display='none';}
+}
+
+// ── AUTH: LOGIN ──
+function doLogin(){
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-pass').value;
+  const btn=document.getElementById('btn-login');
+  if(!email||!pass){toast('Atencao','Preencha e-mail e senha.');return;}
+  if(!EMAIL_RE.test(email)){setF('login-email','login-email-hint',false,'Formato de e-mail invalido');return;}
+  btn.innerHTML='<span class="spinner"></span>Verificando...';btn.disabled=true;
+  setTimeout(()=>{
+    const acc=findAccount(email);
+    if(!acc){
+      setF('login-email','login-email-hint',false,'E-mail nao cadastrado');
+      document.getElementById('login-pass').value='';
+      toast('Conta nao encontrada','Este e-mail nao tem cadastro. Crie uma conta primeiro.');
+      btn.innerHTML='Entrar';btn.disabled=false;return;
+    }
+    if(acc.password!==pass){
+      document.getElementById('login-pass').classList.add('input-error');
+      document.getElementById('login-pass').value='';
+      const h=document.getElementById('login-pass-hint');
+      h.textContent='Senha incorreta';h.className='input-hint error';
+      toast('Senha incorreta','Verifique sua senha e tente novamente.');
+      btn.innerHTML='Entrar';btn.disabled=false;return;
+    }
+    state.user={nome:acc.nome,email:acc.email,tel:acc.tel||''};
+    showLoggedIn();
+    clearF('login-email','login-email-hint');
+    clearF('login-pass','login-pass-hint');
+    btn.innerHTML='Entrar';btn.disabled=false;
+    toast('Bem-vindo!','Ola, '+acc.nome.split(' ')[0]+'!');
+  },900);
+}
+
+// ── AUTH: REGISTER ──
+function doRegister(){
+  const nome=document.getElementById('reg-nome').value.trim();
+  const tel=document.getElementById('reg-tel').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const pass=document.getElementById('reg-pass').value;
+  const pass2=document.getElementById('reg-pass2').value;
+  const btn=document.getElementById('btn-register');
+  if(nome.length<3){setF('reg-nome','reg-nome-hint',false,'Nome muito curto');toast('Atencao','Informe o nome completo.');return;}
+  if(!PHONE_RE.test(tel)){setF('reg-tel','reg-tel-hint',false,'Formato: (11) 99999-9999');toast('Atencao','Telefone invalido.');return;}
+  if(!EMAIL_RE.test(email)){setF('reg-email','reg-email-hint',false,'E-mail invalido');toast('Atencao','E-mail invalido.');return;}
+  if(findAccount(email)){setF('reg-email','reg-email-hint',false,'E-mail ja cadastrado');toast('E-mail ja existe','Use outro e-mail ou faca login.');return;}
+  if(pass.length<6){setF('reg-pass','reg-pass-hint',false,'Minimo 6 caracteres');toast('Senha fraca','Use pelo menos 6 caracteres.');return;}
+  if(pass!==pass2){setF('reg-pass2','reg-pass2-hint',false,'Senhas diferentes');toast('Senhas diferentes','As senhas precisam ser iguais.');return;}
+  btn.innerHTML='<span class="spinner"></span>Criando conta...';btn.disabled=true;
+  setTimeout(()=>{
+    const accounts=getAccounts();
+    accounts.push({id:Date.now(),nome,tel,email,password:pass,createdAt:new Date().toISOString()});
+    saveAccounts(accounts);
+    state.user={nome,email,tel};
+    showLoggedIn();
+    btn.innerHTML='Criar conta';btn.disabled=false;
+    toast('Conta criada!','Bem-vindo, '+nome.split(' ')[0]+'!');
+  },1200);
+}
+
+function showLoggedIn(){
+  document.getElementById('login-form').classList.remove('show');
+  document.getElementById('register-form').classList.remove('show');
+  document.getElementById('logged-in').style.display='block';
+  document.getElementById('user-name-display').textContent=state.user.nome;
+  document.getElementById('user-initial').textContent=state.user.nome.charAt(0).toUpperCase();
+}
+function doLogout(){
+  state.user=null;
+  document.getElementById('logged-in').style.display='none';
+  ['login-email','login-pass'].forEach(id=>{const el=document.getElementById(id);el.value='';el.classList.remove('input-ok','input-error');});
+  ['login-email-hint','login-pass-hint'].forEach(id=>{const h=document.getElementById(id);h.textContent='';h.className='input-hint';});
+  document.getElementById('login-form').classList.add('show');
+  toast('Ate logo!','Voce saiu da sua conta.');
+}
+function goToSchedule(){showTab('agendamento');}
+function showRegister(){document.getElementById('login-form').classList.remove('show');document.getElementById('register-form').classList.add('show');}
+function showLogin(){document.getElementById('register-form').classList.remove('show');document.getElementById('login-form').classList.add('show');}
+
+// ── SCHEDULING ──
+function selectService(el,nome,preco,tempo){
+  document.querySelectorAll('.service-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');state.servico=nome;state.servicoPreco=preco;state.servicoTempo=tempo;
+  document.getElementById('btn-step1').disabled=false;
+}
+function selectBarbeiro(el,nome){
+  document.querySelectorAll('.barbeiro-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');state.barbeiro=nome;
+  document.getElementById('btn-step2').disabled=false;
+}
+function selectTime(el){
+  if(el.classList.contains('taken'))return;
+  document.querySelectorAll('.time-slot').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');state.horario=el.dataset.time;
+  document.getElementById('btn-step3').disabled=false;
+}
+function goStep(n){
+  document.querySelectorAll('.step-page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  document.querySelectorAll('.step').forEach((s,i)=>{s.classList.remove('active','done');if(i+1<n)s.classList.add('done');if(i+1===n)s.classList.add('active');});
+  if(n===3){renderCalendar();renderTimeSlots();}
+  if(n===4)fillConfirmation();
+}
+function renderTimeSlots(){
+  const c=document.getElementById('time-slots');c.innerHTML='';
+  state.horario=null;document.getElementById('btn-step3').disabled=true;
+  ALL_TIMES.forEach(t=>{
+    const d=document.createElement('div');d.className='time-slot';d.textContent=t;d.dataset.time=t;
+    if(state.barbeiro&&state.dataRaw&&isSlotTaken(state.barbeiro,state.dataRaw,t)){d.classList.add('taken');d.title='Horario ocupado';}
+    else{d.onclick=()=>selectTime(d);}
+    c.appendChild(d);
+  });
+}
+function fillConfirmation(){
+  document.getElementById('conf-servico').textContent=state.servico;
+  document.getElementById('conf-barbeiro').textContent=state.barbeiro;
+  document.getElementById('conf-data').textContent=state.data||'-';
+  document.getElementById('conf-horario').textContent=state.horario||'-';
+  document.getElementById('conf-valor').textContent=state.servicoPreco;
+}
+function confirmBooking(){
+  if(!state.data||!state.horario){toast('Atencao','Selecione data e horario.');return;}
+  if(isSlotTaken(state.barbeiro,state.dataRaw,state.horario)){toast('Horario ocupado','Escolha outro horario.');goStep(3);return;}
+  const btn=document.getElementById('btn-confirm');
+  btn.innerHTML='<span class="spinner"></span>Confirmando...';btn.disabled=true;
+  setTimeout(()=>{
+    const booking={id:Date.now(),cliente:state.user.nome,email:state.user.email,tel:state.user.tel||'',servico:state.servico,preco:state.servicoPreco,barbeiro:state.barbeiro,data:state.data,dataRaw:state.dataRaw,horario:state.horario,status:'confirmed',createdAt:new Date().toISOString()};
+    const b=getBookings();b.push(booking);saveBookings(b);
+    document.getElementById('suc-servico').textContent=state.servico;
+    document.getElementById('suc-barbeiro').textContent=state.barbeiro;
+    document.getElementById('suc-data').textContent=state.data+' as '+state.horario;
+    document.getElementById('suc-valor').textContent=state.servicoPreco;
+    goStep(5);document.getElementById('step-ind-4').classList.add('done');
+    btn.innerHTML='Confirmar Agendamento';btn.disabled=false;
+    toast('Agendado!','Horario confirmado para '+state.data+' as '+state.horario);
+  },1500);
+}
+function newBooking(){
+  state.servico=null;state.servicoPreco=null;state.barbeiro=null;state.data=null;state.dataRaw=null;state.horario=null;
+  document.querySelectorAll('.service-option,.barbeiro-option').forEach(el=>el.classList.remove('selected'));
+  document.getElementById('btn-step1').disabled=true;document.getElementById('btn-step2').disabled=true;document.getElementById('btn-step3').disabled=true;
+  goStep(1);
+}
+
+// ── CALENDAR ──
+function renderCalendar(){
+  const yr=state.calYear,mo=state.calMonth;
+  document.getElementById('cal-month-label').textContent=MONTHS[mo]+' '+yr;
+  const grid=document.getElementById('cal-grid');
+  const hdrs=Array.from(grid.querySelectorAll('.cal-day-name'));
+  grid.innerHTML='';hdrs.forEach(h=>grid.appendChild(h));
+  const firstDay=new Date(yr,mo,1).getDay(),dims=new Date(yr,mo+1,0).getDate(),today=new Date();
+  for(let i=0;i<firstDay;i++){const b=document.createElement('div');b.className='cal-day empty';grid.appendChild(b);}
+  for(let d=1;d<=dims;d++){
+    const div=document.createElement('div');div.className='cal-day';div.textContent=d;
+    const td=new Date(yr,mo,d);
+    const isPast=td<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    const isToday=td.toDateString()===today.toDateString();
+    const raw=td.toISOString().split('T')[0];
+    const disp=['Dom','Seg','Ter','Qua','Qui','Sex','Sab'][td.getDay()]+', '+d+' de '+MONTHS[mo];
+    if(isPast)div.classList.add('past');else if(isToday)div.classList.add('today');
+    if(state.dataRaw===raw)div.classList.add('selected');
+    if(!isPast){div.onclick=()=>{document.querySelectorAll('.cal-day').forEach(c=>c.classList.remove('selected'));div.classList.add('selected');state.data=disp;state.dataRaw=raw;renderTimeSlots();};}
+    grid.appendChild(div);
+  }
+}
+function prevMonth(){if(state.calMonth===0){state.calMonth=11;state.calYear--;}else state.calMonth--;renderCalendar();}
+function nextMonth(){if(state.calMonth===11){state.calMonth=0;state.calYear++;}else state.calMonth++;renderCalendar();}
+
+// ── ADMIN ──
+function openAdmin(){document.getElementById('admin-overlay').classList.add('open');document.body.style.overflow='hidden';if(adminLoggedIn)renderAdminDashboard();}
+function closeAdmin(){document.getElementById('admin-overlay').classList.remove('open');document.body.style.overflow='';}
+function adminLogin(){
+  const u=document.getElementById('admin-user').value,p=document.getElementById('admin-pass').value;
+  if(u===ADMIN_USER&&p===ADMIN_PASS){adminLoggedIn=true;document.getElementById('admin-login-screen').style.display='none';document.getElementById('admin-dashboard').style.display='block';renderAdminDashboard();}
+  else{toast('Acesso negado','Usuario ou senha incorretos.');document.getElementById('admin-pass').value='';}
+}
+function adminLogout(){adminLoggedIn=false;document.getElementById('admin-dashboard').style.display='none';document.getElementById('admin-login-screen').style.display='block';document.getElementById('admin-user').value='';document.getElementById('admin-pass').value='';}
+function renderAdminDashboard(){
+  const bk=getBookings(),today=new Date().toISOString().split('T')[0];
+  document.getElementById('stat-total').textContent=bk.length;
+  document.getElementById('stat-today').textContent=bk.filter(b=>b.dataRaw===today).length;
+  document.getElementById('stat-confirmed').textContent=bk.filter(b=>b.status==='confirmed').length;
+  const rc=bk.filter(b=>b.status==='confirmed').reduce((s,b)=>s+parseInt((b.preco||'R$0').replace(/\D/g,'')),0);
+  document.getElementById('stat-receita').textContent='R$'+rc;
+  renderAdminTable(bk);
+}
+function renderAdminTable(bk){
+  let f=[...bk];
+  const today=new Date().toISOString().split('T')[0];
+  if(adminFilter==='hoje')f=f.filter(b=>b.dataRaw===today);
+  else if(adminFilter==='semana'){const wk=new Date();wk.setDate(wk.getDate()+7);f=f.filter(b=>b.dataRaw>=today&&b.dataRaw<=wk.toISOString().split('T')[0]);}
+  else if(adminFilter==='confirmados')f=f.filter(b=>b.status==='confirmed');
+  if(adminSearch){const q=adminSearch.toLowerCase();f=f.filter(b=>b.cliente?.toLowerCase().includes(q)||b.servico?.toLowerCase().includes(q)||b.barbeiro?.toLowerCase().includes(q));}
+  f.sort((a,b)=>b.id-a.id);
+  const tbody=document.getElementById('admin-tbody'),empty=document.getElementById('admin-empty');
+  tbody.innerHTML='';
+  if(f.length===0){empty.style.display='block';return;}
+  empty.style.display='none';
+  f.forEach(b=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="color:var(--muted);font-size:.72rem;">#${String(b.id).slice(-4)}</td><td><div style="font-weight:500;color:var(--cream);">${b.cliente}</div><div style="font-size:.72rem;color:var(--muted);">${b.email}</div></td><td style="color:var(--gold);">${b.servico}</td><td>${b.barbeiro}</td><td><div>${b.data}</div><div style="font-size:.75rem;color:var(--gold);font-family:'Bebas Neue',sans-serif;">${b.horario}</div></td><td style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);">${b.preco}</td><td><span class="status-badge ${b.status==='confirmed'?'confirmed':'cancelled'}">${b.status==='confirmed'?'Confirmado':'Cancelado'}</span></td><td>${b.status==='confirmed'?`<button class="action-btn" onclick="cancelBooking(${b.id})">Cancelar</button>`:`<span style="font-size:.7rem;color:rgba(136,136,128,.4);">-</span>`}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+function cancelBooking(id){if(!confirm('Cancelar este agendamento?'))return;const bk=getBookings(),idx=bk.findIndex(b=>b.id===id);if(idx>-1){bk[idx].status='cancelled';saveBookings(bk);renderAdminDashboard();toast('Cancelado','Horario liberado.');}}
+function clearAllBookings(){if(!confirm('Apagar TODOS os agendamentos?'))return;saveBookings([]);renderAdminDashboard();toast('Limpo','Todos os agendamentos removidos.');}
+function filterAdmin(f,btn){adminFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAdminDashboard();}
+function searchAdmin(v){adminSearch=v;renderAdminDashboard();}
+
+function toggleMenu(){const l=document.querySelector('.nav-links');if(l.style.display==='flex'){l.style.display='none';}else{l.style.cssText='display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(10,10,10,.97);padding:2rem;gap:1.5rem;border-bottom:1px solid rgba(201,168,76,.15);z-index:99;';l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.style.display='none'));}}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+
+renderCalendar();renderTimeSlots();
+</script>
+</body>
+</html>
